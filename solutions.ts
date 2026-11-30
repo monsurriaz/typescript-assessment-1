@@ -94,11 +94,11 @@ class Manager extends Employee {
 
 const validateAgeAsync = async (age: number): Promise<string> => {
   return new Promise<string>((resolve, reject) => {
+    if (age < 18) {
+      reject(new Error("Access Denied: Must be 18 or older"));
+      return;
+    }
     setTimeout(() => {
-      if (age < 18) {
-        reject(new Error("Access Denied: Must be 18 or older"));
-        return;
-      }
       resolve("Access Granted");
     }, 1000);
   });
